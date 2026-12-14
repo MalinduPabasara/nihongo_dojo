@@ -206,7 +206,7 @@
   .section-wrap header { width: 100%; }
 
   /* Home screen */
-  .home { width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: stretch; padding-top: 24px; }
+  .home { width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: stretch; padding-top: 24px; padding-bottom: 96px; }
   .home h1 { font-size: 34px; font-weight: 800; letter-spacing: -.5px; text-align: left; line-height: 1.35; padding-bottom: 5px; background: linear-gradient(90deg, #ea580c, #db2777 50%, #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .home .sub { font-size: 15px; color: #666; margin-top: 6px; text-align: left; }
   .choices { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; width: 100%; }
@@ -287,6 +287,34 @@
   .choice.listen .ct h2 { color: #2563eb; }
   .choice.vocab .arrow { color: #16a34a; }
   .choice.listen .arrow { color: #2563eb; }
+  /* v48: floating Chat button on the home screen (rose circle + unread badge, bottom-right) */
+  .chat-widget {
+    position: fixed; z-index: 40;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    display: flex; align-items: center;
+  }
+  .chat-fab {
+    position: relative; flex: none;
+    width: 56px; height: 56px; padding: 0; border: none; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff;
+    box-shadow: 0 8px 22px rgba(190,18,60,.32);
+    cursor: pointer; font-family: inherit;
+    transition: filter .15s ease, transform .15s ease;
+  }
+  .chat-fab:hover { filter: brightness(1.06); }
+  .chat-fab:active { filter: brightness(.94); transform: scale(.96); }
+  .chat-fab:focus-visible { outline: 3px solid rgba(225,29,72,.35); outline-offset: 3px; }
+  .chat-fab svg { width: 28px; height: 28px; display: block; }
+  .chat-unread-badge {
+    position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px;
+    padding: 0 6px; border: 2px solid #fff; border-radius: 999px;
+    background: #dc2626; color: #fff; font-size: 12px; font-weight: 800; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 9px rgba(220,38,38,.35); pointer-events: none;
+  }
+  .chat-unread-badge[hidden] { display: none !important; }
 
   /* v46: Vocabulary section (approved video-words pattern, app styling) */
   /* v47: center vocab/listen lists on desktop (they sit in plain block wrappers, so margin auto centers them like the other sections) */
@@ -388,6 +416,60 @@
   .l-pic { margin: 10px 0; }
   .l-pic img { width: 100%; border-radius: 12px; border: 1px solid #e5d5b8; display: block; }
   .l-toggle { background: #fff; border: 2px solid #e8913a; color: #b25e09; margin-top: 12px; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+  /* v48: Chat section (Google-login learners group chat) */
+  #chatWrap { width: 100%; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .chat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; width: 100%; max-width: 560px; text-align: left; margin-bottom: 12px; }
+  .chat-head h1 { font-size: 24px; color: #be123c; line-height: 1.35; padding-bottom: 3px; }
+  .chat-head p { font-size: 14px; color: #7c5a63; margin-top: 3px; }
+  .chat-online { flex: none; display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #fecdd3; color: #9f1239; border-radius: 999px; padding: 6px 11px; font-size: 13px; font-weight: 700; margin-top: 3px; }
+  .chat-online i { width: 8px; height: 8px; border-radius: 50%; background: #e11d48; flex: none; }
+  .chat-card { width: 100%; max-width: 560px; background: #fff; border: 1px solid #e5e5e5; border-radius: 18px; box-shadow: 0 4px 18px rgba(190,18,60,.08); overflow: hidden; }
+  .chat-signin { text-align: center; padding: 34px 24px 30px; }
+  .chat-signin-icon { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 20px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff; font-size: 25px; font-weight: 800; }
+  .chat-signin h2 { font-size: 21px; color: #333; }
+  .chat-signin p { font-size: 15px; color: #666; line-height: 1.55; margin: 9px auto 0; max-width: 420px; }
+  .chat-google-btn { margin-top: 20px; background: #fff; color: #333; border: 1.5px solid #dadce0; border-radius: 999px; padding: 12px 20px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; box-shadow: 0 1px 4px rgba(0,0,0,.10); }
+  .chat-google-btn:hover { border-color: #e11d48; }
+  .chat-google-btn:disabled { opacity: .55; cursor: default; }
+  .chat-google-g { color: #4285f4; font-weight: 900; margin-right: 8px; }
+  .chat-note { font-size: 13px !important; color: #999 !important; }
+  .chat-me { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #f3e2e6; background: #fff7f8; }
+  .chat-me-text { flex: 1; min-width: 0; }
+  .chat-me-name { font-weight: 800; color: #333; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chat-me-sub { font-size: 12px; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chat-admin { display: inline-block; background: #ffe4e6; color: #be123c; border-radius: 99px; padding: 1px 7px; font-size: 11px; font-weight: 800; margin-left: 5px; vertical-align: 1px; }
+  .chat-signout { flex: none; background: #fff; border: 1.5px solid #fecdd3; color: #be123c; border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .chat-messages { height: min(52vh, 520px); min-height: 320px; overflow-y: auto; padding: 16px 14px 8px; background: #fbfaf9; }
+  .chat-empty { text-align: center; color: #999; font-size: 14px; line-height: 1.55; padding: 44px 24px; }
+  .chat-msg { display: flex; gap: 9px; margin: 0 0 14px; align-items: flex-start; }
+  .chat-msg.own { flex-direction: row-reverse; }
+  .chat-avatar-wrap { position: relative; width: 36px; height: 36px; border-radius: 50%; flex: none; display: inline-block; overflow: hidden; background: #ffe4e6; }
+  .chat-avatar { position: absolute; inset: 0; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #ffe4e6; }
+  .chat-avatar-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #be123c; font-weight: 800; font-size: 15px; }
+  .chat-bubble-wrap { max-width: calc(100% - 92px); }
+  .chat-msg.own .chat-bubble-wrap { text-align: right; }
+  .chat-meta { font-size: 12px; color: #888; margin: 1px 3px 4px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .chat-msg.own .chat-meta { justify-content: flex-end; }
+  .chat-name { font-weight: 800; color: #555; }
+  .chat-delete { border: none; background: none; color: #c4a3ab; font-size: 12px; font-weight: 700; cursor: pointer; padding: 1px 2px; font-family: inherit; }
+  .chat-delete:hover { color: #be123c; text-decoration: underline; }
+  .chat-bubble { display: inline-block; text-align: left; background: #fff; border: 1px solid #eadfe2; color: #333; border-radius: 4px 16px 16px 16px; padding: 9px 12px; font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .chat-msg.own .chat-bubble { background: linear-gradient(135deg, #f43f5e, #e11d48); border-color: #e11d48; color: #fff; border-radius: 16px 4px 16px 16px; }
+  .chat-status { min-height: 20px; padding: 4px 14px 0; font-size: 13px; color: #be123c; }
+  .chat-compose { display: flex; gap: 9px; align-items: flex-end; padding: 8px 12px 6px; }
+  .chat-input { flex: 1; min-width: 0; resize: none; border: 1.5px solid #e5d5d9; border-radius: 16px; padding: 11px 13px; font-size: 16px; line-height: 1.4; font-family: inherit; color: #333; background: #fff; max-height: 110px; }
+  .chat-input:focus { outline: none; border-color: #e11d48; }
+  .chat-send { flex: none; border: none; background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff; border-radius: 999px; padding: 12px 19px; font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .chat-send:disabled { opacity: .55; cursor: default; }
+  .chat-compose-row { display: flex; justify-content: space-between; gap: 12px; padding: 0 16px 12px; font-size: 12px; color: #aaa; }
+  .chat-count.over { color: #be123c; font-weight: 800; }
+  @media (max-width: 480px) {
+    .chat-messages { height: 50vh; min-height: 300px; padding: 14px 10px 6px; }
+    .chat-bubble-wrap { max-width: calc(100% - 82px); }
+    .chat-send { padding: 12px 15px; }
+  }
+
   /* v36: completion celebration modal */
   .cel-panel { width: 100%; max-width: 480px; background: #fff; border: 1px solid #e5e5e5; border-radius: 24px; box-shadow: 0 16px 40px rgba(0,0,0,.18); padding: 30px 24px 24px; position: relative; text-align: center; }
   .cel-emoji { font-size: 56px; line-height: 1; }
@@ -1040,6 +1122,17 @@ body.is-study { background: #f7f7f5; color: #3a2a1a; }
       <span class="arrow">&rsaquo;</span>
     </button>
     <button class="drill-btn-home" id="homeDrillBtn" style="display:none">Mistake drill</button>
+    <div class="chat-widget" id="chatWidget">
+      <button class="chat-fab" id="goChat" type="button" aria-label="Open learners chat" title="Learners chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          <circle cx="8.5" cy="11.5" r="1" fill="currentColor" stroke="none"></circle>
+          <circle cx="12" cy="11.5" r="1" fill="currentColor" stroke="none"></circle>
+          <circle cx="15.5" cy="11.5" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span class="chat-unread-badge" id="chatUnreadBadge" hidden></span>
+      </button>
+    </div>
   </div>
 
   <div class="lvl-modal" id="lvlModal">
@@ -1131,6 +1224,37 @@ body.is-study { background: #f7f7f5; color: #3a2a1a; }
     <div class="l-how"><b>How to use:</b> listen first and try to answer, then tap <b>Show English &amp; Sinhala</b> on a question to check the meaning. Tap <b>🔊</b> on a question to hear just that conversation, taken from the video. The hiragana reading is shown under every Japanese line. The correct answer is marked ✓. All 28 answers were taken from the video itself.</div>
     <div class="l-topbar"><button class="l-btn-all" id="lBtnAll">Show all translations</button><button class="l-btn-all" id="lBtnHira">Hide hiragana</button></div>
     <div id="listenList"></div>
+  </div>
+  <div class="section-wrap" id="chatSection" style="display:none">
+    <div class="topbar"><button id="homeFromChat">&larr; Home</button></div>
+    <div id="chatWrap">
+      <header class="chat-head">
+        <div>
+          <h1>Learners Chat</h1>
+          <p>Ask questions, practise Japanese, and help each other.</p>
+        </div>
+        <span class="chat-online"><i></i><span id="chatOnline">— online</span></span>
+      </header>
+      <div class="chat-card">
+        <div class="chat-signin" id="chatSignin">
+          <div class="chat-signin-icon">&#x4F1A;&#x8A71;</div>
+          <h2>Join the learners chat</h2>
+          <p id="chatSigninText">Sign in with Google to read and send messages. Your Google name and photo will be shown in the chat.</p>
+          <button class="chat-google-btn" id="chatSignInBtn" type="button"><span class="chat-google-g">G</span>Sign in with Google</button>
+          <p class="chat-note">Be kind. Please do not share personal information.</p>
+        </div>
+        <div id="chatRoom" style="display:none">
+          <div class="chat-me" id="chatMe"></div>
+          <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+          <div class="chat-status" id="chatStatus"></div>
+          <div class="chat-compose">
+            <textarea class="chat-input" id="chatInput" rows="1" placeholder="Write a message..." aria-label="Chat message"></textarea>
+            <button class="chat-send" id="chatSendBtn" type="button">Send</button>
+          </div>
+          <div class="chat-compose-row"><span>Enter to send &middot; Shift + Enter for a new line</span><span class="chat-count" id="chatCount">0 / 300</span></div>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="section-wrap" id="kanjiSection" style="display:none">
   <div class="topbar"><button id="homeFromKanji">&larr; Home</button></div>
@@ -1462,51 +1586,686 @@ const FIREBASE_CONFIG = {
   appId: "1:759833739459:web:ff44dd8d84007371b4e276"
 };
 const FIREBASE_READY = FIREBASE_CONFIG.apiKey !== "PASTE-YOUR-API-KEY";
-let firebaseStarted = false;
-function initFirebaseLive() {
-  const el = document.getElementById('liveNow');
-  const note = document.getElementById('liveNote');
-  if (!FIREBASE_READY) {
-    if (el) el.textContent = '—';
-    if (note) note.textContent = 'Set up Firebase to turn this on';
-    return;
-  }
-  if (firebaseStarted) return;
-  firebaseStarted = true;
+/* ---------- v48: shared Firebase auth, presence, and learners chat ---------- */
+const CHAT_OWNER_EMAIL = "alllecture2022@gmail.com"; // admin: can delete any chat message
+const CHAT_MAX_LEN = 300;
+const CHAT_RATE_MS = 2000;
+const CHAT_UNREAD_LIMIT = 50;
+const chatTestMode = /(^|[?&])chatTest=1(&|$)/.test(window.location.search || "");
+let fbPromise = null;
+let fbAuth = null;
+let fbDb = null;
+let fbUser = null;
+let fbLoadFailed = false;
+let fbAnonPending = false;
+let presenceRef = null;
+let presenceUid = null;
+let presenceCountRef = null;
+let chatOnlineCount = null;
+let chatRef = null;
+let chatMessages = [];
+let chatLoadedOnce = false;
+let chatLastSendAt = 0;
+let chatScrollNext = false;
+let chatAuthBusy = false;
+let chatListenerError = "";
+let chatUnreadRef = null;
+let chatUnreadMessages = [];
+let chatUnreadCount = 0;
+
+function chatEsc(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function chatIsVerified(user) {
+  return !!(user && !user.isAnonymous && user.emailVerified);
+}
+function chatIsOwner(user) {
+  return !!(chatIsVerified(user) && user.email === CHAT_OWNER_EMAIL);
+}
+function chatLastSeenKey(user) {
+  return "dojoChatLastSeen:" + String(user && user.uid ? user.uid : "");
+}
+function chatReadLastSeen(user) {
+  if (!chatIsVerified(user)) return null;
   try {
-    const load = function (src) {
-      return new Promise(function (res, rej) {
-        const s = document.createElement('script');
-        s.src = src; s.onload = res; s.onerror = rej;
-        document.head.appendChild(s);
-      });
-    };
-    load('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js')
-      .then(function () { return load('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js'); })
-      .then(function () { return load('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js'); })
-      .then(function () {
-        if (typeof firebase === 'undefined' || !firebase.initializeApp) throw new Error('Firebase SDK not loaded');
-        if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-        const db = firebase.database();
-        return firebase.auth().signInAnonymously().then(function () {
-          const id = 'v' + Math.random().toString(36).slice(2) + Date.now().toString(36);
-          const ref = db.ref('presence/' + id);
-          ref.onDisconnect().remove();
-          ref.set({ t: Date.now() });
-          db.ref('presence').on('value', function (snap) {
-            if (el) el.textContent = String(snap.numChildren());
-          });
-          if (note) note.textContent = '';
-        });
-      })
-      .catch(function () {
-        if (el) el.textContent = '—';
-        if (note) note.textContent = 'Live count unavailable right now';
-      });
+    const value = Number(JSON.parse(localStorage.getItem(chatLastSeenKey(user)) || "null"));
+    return isFinite(value) && value > 0 ? value : null;
   } catch (e) {
-    if (el) el.textContent = '—';
+    return null;
   }
 }
+function chatWriteLastSeen(user, ts) {
+  if (!chatIsVerified(user)) return;
+  try { localStorage.setItem(chatLastSeenKey(user), JSON.stringify(ts)); } catch (e) {}
+}
+function chatEnsureLastSeen(user) {
+  let seen = chatReadLastSeen(user);
+  if (seen == null && chatIsVerified(user)) {
+    seen = Date.now();
+    chatWriteLastSeen(user, seen);
+  }
+  return seen;
+}
+function chatSectionIsOpen() {
+  const section = document.getElementById("chatSection");
+  return !!(section && section.style.display !== "none");
+}
+function chatRenderUnreadBadge() {
+  const badge = document.getElementById("chatUnreadBadge");
+  const fab = document.getElementById("goChat");
+  const show = chatIsVerified(fbUser) && chatUnreadCount > 0;
+  if (badge) {
+    badge.hidden = !show;
+    badge.textContent = show ? (chatUnreadCount > 9 ? "9+" : String(chatUnreadCount)) : "";
+  }
+  const suffix = show ? ", " + chatUnreadCount + " unread message" + (chatUnreadCount === 1 ? "" : "s") : "";
+  if (fab) fab.setAttribute("aria-label", "Open learners chat" + suffix);
+}
+function chatMarkSeen(list) {
+  if (!chatIsVerified(fbUser)) {
+    chatUnreadCount = 0;
+    chatRenderUnreadBadge();
+    return;
+  }
+  let seen = Date.now();
+  (Array.isArray(list) ? list : []).forEach(function (msg) {
+    if (msg && typeof msg.ts === "number" && msg.ts > seen) seen = msg.ts;
+  });
+  chatWriteLastSeen(fbUser, seen);
+  chatUnreadCount = 0;
+  chatRenderUnreadBadge();
+}
+function chatComputeUnread(list) {
+  const recent = (Array.isArray(list) ? list : []).slice(-CHAT_UNREAD_LIMIT);
+  chatUnreadMessages = recent;
+  if (!chatIsVerified(fbUser)) {
+    chatUnreadCount = 0;
+    chatRenderUnreadBadge();
+    return;
+  }
+  const seen = chatEnsureLastSeen(fbUser);
+  if (chatSectionIsOpen()) {
+    chatMarkSeen(recent);
+    return;
+  }
+  chatUnreadCount = recent.filter(function (msg) {
+    return msg && msg.uid !== fbUser.uid && typeof msg.ts === "number" && msg.ts > seen;
+  }).length;
+  chatRenderUnreadBadge();
+}
+function chatDisplayName(user) {
+  const name = user && user.displayName ? String(user.displayName).trim() : "";
+  return (name || "Learner").slice(0, 60);
+}
+function chatPhotoUrl(user) {
+  const photo = user && user.photoURL ? String(user.photoURL).trim() : "";
+  return (/^https:\/\//i.test(photo) && photo.length <= 500) ? photo : "";
+}
+function chatAvatarHtml(name, photo) {
+  const cleanName = String(name || "Learner").trim() || "Learner";
+  const initial = chatEsc(cleanName.charAt(0).toUpperCase() || "L");
+  if (photo && /^https:\/\//i.test(photo) && photo.length <= 500) {
+    return '<span class="chat-avatar-wrap" aria-hidden="true"><span class="chat-avatar-fallback">' + initial + '</span>' +
+      '<img class="chat-avatar" src="' + chatEsc(photo) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span>';
+  }
+  return '<span class="chat-avatar-wrap" aria-hidden="true"><span class="chat-avatar-fallback">' + initial + '</span></span>';
+}
+function chatSetOnline(count) {
+  chatOnlineCount = (typeof count === "number" && isFinite(count)) ? count : null;
+  const live = document.getElementById("liveNow");
+  if (live) live.textContent = chatOnlineCount == null ? "—" : String(chatOnlineCount);
+  const online = document.getElementById("chatOnline");
+  if (online) online.textContent = chatOnlineCount == null ? "— online" : (chatOnlineCount + " online");
+}
+function chatSetStatus(message) {
+  const el = document.getElementById("chatStatus");
+  if (el) el.textContent = message || "";
+}
+function chatSetSigninText(message) {
+  const el = document.getElementById("chatSigninText");
+  if (el && message) el.textContent = message;
+}
+function ensureFirebase(forceRetry) {
+  if (chatTestMode) return Promise.resolve(false);
+  if (!FIREBASE_READY) {
+    fbLoadFailed = true;
+    chatSetOnline(null);
+    return Promise.reject(new Error("Firebase is not configured"));
+  }
+  if (fbPromise && !forceRetry) return fbPromise;
+  if (fbAuth && fbDb && !forceRetry) return Promise.resolve(true);
+  fbLoadFailed = false;
+  const load = function (src) {
+    return new Promise(function (resolve, reject) {
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  };
+  fbPromise = load("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js")
+    .then(function () { return load("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"); })
+    .then(function () { return load("https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"); })
+    .then(function () {
+      if (typeof firebase === "undefined" || !firebase.initializeApp) throw new Error("Firebase SDK not loaded");
+      if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      fbAuth = firebase.auth();
+      fbDb = firebase.database();
+      fbAuth.getRedirectResult().catch(function (error) {
+        chatSetSigninText("Google sign-in did not finish. Please try again.");
+        chatSetStatus(error && error.message ? error.message : "Google sign-in did not finish.");
+      });
+      fbAuth.onAuthStateChanged(function (user) {
+        fbUser = user;
+        if (user) {
+          startPresence(user);
+          chatAuthChanged();
+        } else {
+          detachChatListener();
+          chatMessages = [];
+          chatLoadedOnce = false;
+          chatAuthChanged();
+          if (!fbAnonPending) {
+            fbAnonPending = true;
+            fbAuth.signInAnonymously().then(function () {
+              fbAnonPending = false;
+            }).catch(function () {
+              fbAnonPending = false;
+              fbLoadFailed = true;
+              chatSetOnline(null);
+              chatAuthChanged();
+            });
+          }
+        }
+      }, function () {
+        fbLoadFailed = true;
+        chatSetOnline(null);
+        chatAuthChanged();
+      });
+      return true;
+    })
+    .catch(function (error) {
+      fbPromise = null;
+      fbLoadFailed = true;
+      chatSetOnline(null);
+      chatAuthChanged();
+      throw error;
+    });
+  return fbPromise;
+}
+function initFirebaseLive() {
+  if (chatTestMode) {
+    chatSetOnline(chatOnlineCount);
+    return;
+  }
+  ensureFirebase(false).catch(function () {
+    chatSetOnline(null);
+    const note = document.getElementById("liveNote");
+    if (note) note.textContent = "Live count unavailable right now";
+  });
+}
+function startPresence(user) {
+  if (!fbDb || !user) return;
+  if (presenceUid === user.uid && presenceRef) return;
+  if (presenceCountRef) {
+    presenceCountRef.off();
+    presenceCountRef = null;
+  }
+  if (presenceRef) {
+    const oldRef = presenceRef;
+    presenceRef = null;
+    presenceUid = null;
+    oldRef.remove().catch(function () {});
+  }
+  presenceUid = user.uid;
+  const id = "v" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  presenceRef = fbDb.ref("presence/" + id);
+  presenceRef.onDisconnect().remove();
+  presenceRef.set({ t: Date.now() }).catch(function () {});
+  presenceCountRef = fbDb.ref("presence");
+  presenceCountRef.on("value", function (snap) {
+    chatSetOnline(snap.numChildren());
+  }, function () {
+    chatSetOnline(null);
+  });
+}
+function stopPresence() {
+  if (presenceCountRef) {
+    presenceCountRef.off();
+    presenceCountRef = null;
+  }
+  if (presenceRef) {
+    const ref = presenceRef;
+    presenceRef = null;
+    presenceUid = null;
+    return ref.remove().catch(function () {});
+  }
+  presenceUid = null;
+  return Promise.resolve();
+}
+function chatSanitizeRecord(id, raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const keys = Object.keys(raw);
+  const allowed = { uid: true, name: true, photo: true, text: true, ts: true };
+  for (let i = 0; i < keys.length; i++) {
+    if (!allowed[keys[i]]) return null;
+  }
+  if (typeof raw.uid !== "string" || !raw.uid || raw.uid.length > 128) return null;
+  if (typeof raw.name !== "string" || !raw.name.trim() || raw.name.length > 60) return null;
+  if (typeof raw.text !== "string" || !raw.text.trim() || raw.text.length > CHAT_MAX_LEN) return null;
+  if (typeof raw.ts !== "number" || !isFinite(raw.ts) || raw.ts <= 0) return null;
+  let photo = "";
+  if (raw.photo != null && raw.photo !== "") {
+    if (typeof raw.photo !== "string" || raw.photo.length > 500 || !/^https:\/\//i.test(raw.photo)) return null;
+    photo = raw.photo;
+  }
+  return {
+    id: String(id),
+    uid: raw.uid,
+    name: raw.name.trim(),
+    photo: photo,
+    text: raw.text,
+    ts: raw.ts
+  };
+}
+function chatSanitizeList(list) {
+  const out = [];
+  if (Array.isArray(list)) {
+    list.forEach(function (raw, index) {
+      const copy = {};
+      if (raw && typeof raw === "object") {
+        Object.keys(raw).forEach(function (key) { if (key !== "id") copy[key] = raw[key]; });
+      }
+      const clean = chatSanitizeRecord(raw && raw.id ? raw.id : "test-" + index, copy);
+      if (clean) out.push(clean);
+    });
+  }
+  out.sort(function (a, b) {
+    if (a.ts !== b.ts) return a.ts - b.ts;
+    return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+  });
+  return out.slice(-100);
+}
+function attachChatListener() {
+  if (chatTestMode || !fbDb || chatRef || !chatIsVerified(fbUser)) return;
+  chatListenerError = "";
+  chatRef = fbDb.ref("dojoChat").orderByKey().limitToLast(100);
+  chatRef.on("value", function (snap) {
+    const list = [];
+    snap.forEach(function (child) {
+      const clean = chatSanitizeRecord(child.key, child.val());
+      if (clean) list.push(clean);
+    });
+    list.sort(function (a, b) {
+      if (a.ts !== b.ts) return a.ts - b.ts;
+      return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+    });
+    chatMessages = list.slice(-100);
+    chatLoadedOnce = true;
+    renderChatMessages(false);
+  }, function () {
+    chatListenerError = "Chat could not load. Please check your internet connection and try again.";
+    chatLoadedOnce = true;
+    renderChatMessages(false);
+  });
+}
+function detachChatListener() {
+  if (chatRef) {
+    chatRef.off();
+    chatRef = null;
+  }
+}
+function attachChatUnreadListener() {
+  if (chatTestMode || !fbDb || chatUnreadRef || !chatIsVerified(fbUser)) return;
+  chatUnreadRef = fbDb.ref("dojoChat").orderByKey().limitToLast(CHAT_UNREAD_LIMIT);
+  chatUnreadRef.on("value", function (snap) {
+    const list = [];
+    snap.forEach(function (child) {
+      const clean = chatSanitizeRecord(child.key, child.val());
+      if (clean) list.push(clean);
+    });
+    list.sort(function (a, b) {
+      if (a.ts !== b.ts) return a.ts - b.ts;
+      return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+    });
+    chatComputeUnread(list);
+  }, function () {
+    chatUnreadCount = 0;
+    chatRenderUnreadBadge();
+  });
+}
+function detachChatUnreadListener() {
+  if (chatUnreadRef) {
+    chatUnreadRef.off();
+    chatUnreadRef = null;
+  }
+  chatUnreadMessages = [];
+  chatUnreadCount = 0;
+  chatRenderUnreadBadge();
+}
+function chatFormatTime(ts) {
+  const date = new Date(ts);
+  const now = new Date();
+  const sameDay = date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate();
+  const time = date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  if (sameDay) return time;
+  return date.toLocaleDateString([], { month: "short", day: "numeric" }) + ", " + time;
+}
+function renderChatMessages(forceScroll) {
+  const box = document.getElementById("chatMessages");
+  if (!box) return;
+  const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 90;
+  const shouldScroll = forceScroll || chatScrollNext || !chatLoadedOnce || nearBottom;
+  if (chatListenerError) {
+    box.innerHTML = '<div class="chat-empty">' + chatEsc(chatListenerError) + '</div>';
+  } else if (!chatMessages.length) {
+    box.innerHTML = '<div class="chat-empty">No messages yet.<br>Say hello and start the conversation.</div>';
+  } else {
+    const owner = chatIsOwner(fbUser);
+    box.innerHTML = chatMessages.map(function (msg) {
+      const own = !!(fbUser && msg.uid === fbUser.uid);
+      const canDelete = own || owner;
+      return '<div class="chat-msg' + (own ? ' own' : '') + '">' +
+        chatAvatarHtml(msg.name, msg.photo) +
+        '<div class="chat-bubble-wrap"><div class="chat-meta"><span class="chat-name">' + chatEsc(msg.name) + '</span>' +
+        '<span>' + chatEsc(chatFormatTime(msg.ts)) + '</span>' +
+        (canDelete ? '<button class="chat-delete" type="button" data-chat-delete="' + chatEsc(msg.id) + '">Delete</button>' : '') +
+        '</div><div class="chat-bubble">' + chatEsc(msg.text) + '</div></div></div>';
+    }).join("");
+  }
+  chatScrollNext = false;
+  if (shouldScroll) {
+    requestAnimationFrame(function () { box.scrollTop = box.scrollHeight; });
+  }
+}
+function renderChatIdentity() {
+  const me = document.getElementById("chatMe");
+  if (!me || !fbUser) return;
+  const name = chatDisplayName(fbUser);
+  const photo = chatPhotoUrl(fbUser);
+  const sub = fbUser.email ? fbUser.email : "Signed in with Google";
+  me.innerHTML = chatAvatarHtml(name, photo) +
+    '<div class="chat-me-text"><div class="chat-me-name">' + chatEsc(name) +
+    (chatIsOwner(fbUser) ? '<span class="chat-admin">Admin</span>' : '') +
+    '</div><div class="chat-me-sub">' + chatEsc(sub) + '</div></div>' +
+    '<button class="chat-signout" id="chatSignOutBtn" type="button">Sign out</button>';
+  const btn = document.getElementById("chatSignOutBtn");
+  if (btn) btn.addEventListener("click", chatSignOut);
+}
+function chatAuthChanged() {
+  const signin = document.getElementById("chatSignin");
+  const room = document.getElementById("chatRoom");
+  const btn = document.getElementById("chatSignInBtn");
+  if (!signin || !room) return;
+  if (chatIsVerified(fbUser)) {
+    signin.style.display = "none";
+    room.style.display = "";
+    chatEnsureLastSeen(fbUser);
+    renderChatIdentity();
+    attachChatListener();
+    attachChatUnreadListener();
+    chatComputeUnread(chatUnreadMessages);
+    renderChatMessages(true);
+  } else {
+    detachChatListener();
+    detachChatUnreadListener();
+    if (!chatTestMode) chatMessages = [];
+    room.style.display = "none";
+    signin.style.display = "";
+    if (fbUser && !fbUser.isAnonymous && !fbUser.emailVerified) {
+      chatSetSigninText("This Google account email is not verified, so chat is not available for it. Please use a verified Google account.");
+    } else if (fbLoadFailed) {
+      chatSetSigninText("Chat needs an internet connection. Please check your connection and try again.");
+    } else if (!fbAuth && !chatTestMode) {
+      chatSetSigninText("Connecting to chat...");
+    } else {
+      chatSetSigninText("Sign in with Google to read and send messages. Your Google name and photo will be shown in the chat.");
+    }
+  }
+  if (btn) btn.disabled = chatAuthBusy;
+}
+function chatOpen() {
+  if (chatIsVerified(fbUser)) chatMarkSeen(chatUnreadMessages.concat(chatMessages));
+  chatAuthChanged();
+  chatSetOnline(chatOnlineCount);
+  if (chatTestMode) return;
+  ensureFirebase(fbLoadFailed).then(function () {
+    if (fbAuth && !fbUser && !fbAnonPending) {
+      fbAnonPending = true;
+      return fbAuth.signInAnonymously().then(function () { fbAnonPending = false; });
+    }
+  }).catch(function () {
+    fbLoadFailed = true;
+    chatAuthChanged();
+  });
+  if (chatIsVerified(fbUser)) renderChatMessages(true);
+}
+function chatSignIn() {
+  if (chatAuthBusy) return;
+  if (chatTestMode) {
+    chatSetSigninText("Test mode: use the test hook to simulate sign-in.");
+    return;
+  }
+  chatAuthBusy = true;
+  chatAuthChanged();
+  chatSetSigninText("Opening Google sign-in...");
+  ensureFirebase(fbLoadFailed).then(function () {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    return fbAuth.signInWithPopup(provider).catch(function (error) {
+      const code = error && error.code ? error.code : "";
+      if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+        return fbAuth.signInWithRedirect(provider);
+      }
+      throw error;
+    });
+  }).then(function () {
+    chatAuthBusy = false;
+    chatAuthChanged();
+  }).catch(function (error) {
+    chatAuthBusy = false;
+    const code = error && error.code ? error.code : "";
+    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+      chatSetSigninText("Google sign-in was cancelled. Tap the button when you are ready.");
+    } else if (code === "auth/network-request-failed") {
+      chatSetSigninText("Chat needs an internet connection. Please check your connection and try again.");
+    } else {
+      chatSetSigninText("Google sign-in did not finish. Please try again.");
+    }
+    chatAuthChanged();
+  });
+}
+function chatSignOut() {
+  if (chatTestMode) {
+    fbUser = null;
+    chatMessages = [];
+    chatAuthChanged();
+    return;
+  }
+  detachChatListener();
+  detachChatUnreadListener();
+  chatMessages = [];
+  chatLoadedOnce = false;
+  stopPresence().then(function () {
+    if (fbAuth) return fbAuth.signOut();
+  }).then(function () {
+    chatAuthChanged();
+  }).catch(function () {
+    chatSetStatus("Sign-out did not finish. Please try again.");
+  });
+}
+function chatHasBadWord(text) {
+  const normalized = " " + String(text).toLowerCase().replace(/[^a-z0-9]+/g, " ") + " ";
+  const words = ["fuck", "fucking", "fucker", "shit", "bitch", "bastard", "asshole", "dick", "pussy", "cunt", "motherfucker", "nigger", "nigga", "whore", "slut"];
+  return words.some(function (word) { return normalized.indexOf(" " + word + " ") !== -1; });
+}
+function chatUpdateCount() {
+  const input = document.getElementById("chatInput");
+  const count = document.getElementById("chatCount");
+  if (!input || !count) return;
+  const len = input.value.trim().length;
+  count.textContent = len + " / " + CHAT_MAX_LEN;
+  count.classList.toggle("over", len > CHAT_MAX_LEN);
+}
+function chatSend() {
+  const input = document.getElementById("chatInput");
+  const sendBtn = document.getElementById("chatSendBtn");
+  if (!input || !chatIsVerified(fbUser)) return;
+  const text = input.value.trim();
+  if (!text) {
+    chatSetStatus("Write a message first.");
+    input.focus();
+    return;
+  }
+  if (text.length > CHAT_MAX_LEN) {
+    chatSetStatus("Messages can be up to 300 characters. Please shorten it.");
+    input.focus();
+    return;
+  }
+  if (chatHasBadWord(text)) {
+    chatSetStatus("Please keep the chat friendly and remove bad words.");
+    input.focus();
+    return;
+  }
+  const now = Date.now();
+  if (now - chatLastSendAt < CHAT_RATE_MS) {
+    chatSetStatus("Please wait a moment before sending another message.");
+    return;
+  }
+  const record = {
+    uid: fbUser.uid,
+    name: chatDisplayName(fbUser),
+    text: text,
+    ts: chatTestMode ? now : firebase.database.ServerValue.TIMESTAMP
+  };
+  const photo = chatPhotoUrl(fbUser);
+  if (photo) record.photo = photo;
+  chatLastSendAt = now;
+  chatScrollNext = true;
+  chatSetStatus("");
+  if (sendBtn) sendBtn.disabled = true;
+  const finish = function () {
+    if (sendBtn) sendBtn.disabled = false;
+    input.value = "";
+    chatUpdateCount();
+    input.focus();
+  };
+  if (chatTestMode) {
+    const clean = chatSanitizeRecord("test-" + now, record);
+    if (clean) chatMessages = chatSanitizeList(chatMessages.concat([clean]));
+    renderChatMessages(true);
+    finish();
+    return;
+  }
+  if (!fbDb || navigator.onLine === false) {
+    chatLastSendAt = 0;
+    if (sendBtn) sendBtn.disabled = false;
+    chatSetStatus("You appear to be offline. Please reconnect and try again.");
+    return;
+  }
+  fbDb.ref("dojoChat").push(record).then(finish).catch(function () {
+    chatLastSendAt = 0;
+    if (sendBtn) sendBtn.disabled = false;
+    chatSetStatus("Message could not be sent. Please try again.");
+  });
+}
+function chatDelete(id) {
+  const msg = chatMessages.filter(function (item) { return item.id === id; })[0];
+  if (!msg || !chatIsVerified(fbUser)) return;
+  if (msg.uid !== fbUser.uid && !chatIsOwner(fbUser)) return;
+  if (!window.confirm("Delete this message?")) return;
+  if (chatTestMode) {
+    chatMessages = chatMessages.filter(function (item) { return item.id !== id; });
+    renderChatMessages(false);
+    chatSetStatus("");
+    return;
+  }
+  if (!fbDb) return;
+  fbDb.ref("dojoChat/" + id).remove().then(function () {
+    chatSetStatus("");
+  }).catch(function () {
+    chatSetStatus("Message could not be deleted. Please try again.");
+  });
+}
+function initChatUI() {
+  const signInBtn = document.getElementById("chatSignInBtn");
+  const sendBtn = document.getElementById("chatSendBtn");
+  const input = document.getElementById("chatInput");
+  const messages = document.getElementById("chatMessages");
+  if (signInBtn) signInBtn.addEventListener("click", chatSignIn);
+  if (sendBtn) sendBtn.addEventListener("click", chatSend);
+  if (input) {
+    input.addEventListener("input", chatUpdateCount);
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        chatSend();
+      }
+    });
+  }
+  if (messages) {
+    messages.addEventListener("click", function (event) {
+      const btn = event.target.closest("[data-chat-delete]");
+      if (btn) chatDelete(btn.getAttribute("data-chat-delete"));
+    });
+  }
+  chatUpdateCount();
+  chatAuthChanged();
+}
+if (chatTestMode) {
+  window.__dojoChatTest = {
+    setUser: function (user) {
+      fbUser = user;
+      chatAuthChanged();
+    },
+    setMessages: function (list) {
+      chatMessages = chatSanitizeList(list);
+      chatLoadedOnce = true;
+      chatComputeUnread(chatMessages);
+      renderChatMessages(true);
+    },
+    setUnreadMessages: function (list) {
+      chatComputeUnread(chatSanitizeList(list));
+    },
+    setLastSeen: function (ts) {
+      if (chatIsVerified(fbUser)) chatWriteLastSeen(fbUser, ts);
+      chatComputeUnread(chatUnreadMessages);
+    },
+    clearLastSeen: function () {
+      if (fbUser) {
+        try { localStorage.removeItem(chatLastSeenKey(fbUser)); } catch (e) {}
+      }
+    },
+    getUnread: function () {
+      const badge = document.getElementById("chatUnreadBadge");
+      return {
+        count: chatUnreadCount,
+        badgeText: badge ? badge.textContent : "",
+        badgeHidden: badge ? badge.hidden : true,
+        lastSeen: chatReadLastSeen(fbUser)
+      };
+    },
+    setOnline: function (count) { chatSetOnline(count); },
+    setOffline: function () {
+      fbLoadFailed = true;
+      fbUser = null;
+      chatSetOnline(null);
+      chatAuthChanged();
+    },
+    getState: function () {
+      return {
+        user: fbUser ? { uid: fbUser.uid, email: fbUser.email || "", isAnonymous: !!fbUser.isAnonymous } : null,
+        messages: chatMessages.slice(),
+        online: chatOnlineCount
+      };
+    }
+  };
+}
+initChatUI();
+
 function refreshDashboard() {
   try {
     const s = loadSRS();
@@ -1563,7 +2322,7 @@ let prevView = 'home'; // view to return to after an overlay (test-me / teach-ba
 function showSection(name) {
   view = name;
   document.body.classList.toggle('is-home', name === 'home');
-  document.body.classList.toggle('is-study', name === 'kanji' || name === 'n4' || name === 'grammar' || name === 'vocab' || name === 'listen');
+  document.body.classList.toggle('is-study', name === 'kanji' || name === 'n4' || name === 'grammar' || name === 'vocab' || name === 'listen' || name === 'chat');
   document.getElementById('lvlModal').classList.remove('show');
   document.getElementById('celModal').classList.remove('show');
   document.getElementById('home').style.display = name === 'home' ? '' : 'none';
@@ -1576,6 +2335,7 @@ function showSection(name) {
   document.getElementById('examsPage').style.display = name === 'exams' ? '' : 'none';
   document.getElementById('vocabSection').style.display = name === 'vocab' ? '' : 'none';
   document.getElementById('listenSection').style.display = name === 'listen' ? '' : 'none';
+  document.getElementById('chatSection').style.display = name === 'chat' ? '' : 'none';
   overlayOpen = null;
   if (name !== 'kanji' && typeof laView !== 'undefined' && laView) hideLookAlikes();
   if (name !== 'kanji' && name !== 'n4' && typeof dailyOpen !== 'undefined' && dailyOpen) hideDaily();
@@ -1583,6 +2343,7 @@ function showSection(name) {
   if (name === 'exams') refreshExams();
   if (name === 'vocab') vRenderHome();
   if (name === 'listen') lRender();
+  if (name === 'chat') chatOpen();
   if (name !== 'listen') lStopClip();
   if (name === 'kanji') refreshDrillButtons();
   if (name === 'grammar') refreshDrillButtons();
@@ -1607,8 +2368,10 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clos
 document.getElementById('goGrammar').addEventListener('click', () => showSection('grammar'));
 document.getElementById('goVocab').addEventListener('click', () => showSection('vocab'));
 document.getElementById('goListen').addEventListener('click', () => showSection('listen'));
+document.getElementById('goChat').addEventListener('click', () => showSection('chat'));
 document.getElementById('homeFromVocab').addEventListener('click', () => showSection('home'));
 document.getElementById('homeFromListen').addEventListener('click', () => showSection('home'));
+document.getElementById('homeFromChat').addEventListener('click', () => showSection('home'));
 document.getElementById('examJumpBtn').addEventListener('click', function () { showSection('exams'); });
 document.getElementById('homeFromExams').addEventListener('click', () => showSection('home'));
 document.getElementById('homeFromKanji').addEventListener('click', () => showSection('home'));
